@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CITS Cosmetology Course Details | NSTI-Women College</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--primary-blue:#001f5c;--accent-yellow:#ffb400;--accent-yellow-hover:#e09e00;--bg-light:#f5f7fb;--transition-smooth:all 0.3s ease;}
+    body{font-family:'Poppins',sans-serif;background-color:var(--bg-light);color:#333;margin:0;}
+    .top-bar{background-color:var(--primary-blue);color:#fff;font-size:13px;padding:10px 0;margin:0;}
+    .top-bar a{color:rgba(255,255,255,0.85);text-decoration:none;transition:var(--transition-smooth);}
+    .top-bar a:hover{color:var(--accent-yellow);}
+    .navbar{background:#fff!important;padding:16px 0;box-shadow:0 4px 25px rgba(0,0,0,0.05);}
+    .navbar-brand{font-weight:700;font-size:24px;color:var(--primary-blue)!important;letter-spacing:-0.5px;}
+    .navbar-brand span{color:var(--accent-yellow);}
+    .nav-link{color:#444!important;margin:0 8px;font-weight:500;transition:var(--transition-smooth);position:relative;}
+    .nav-link::after{content:'';position:absolute;width:0;height:2px;bottom:-4px;left:0;background-color:var(--accent-yellow);transition:var(--transition-smooth);}
+    .nav-link:hover::after,.nav-link.active::after{width:100%;}
+    .nav-link:hover,.nav-link.active{color:var(--primary-blue)!important;}
+    .trade-header{background:linear-gradient(rgba(0,31,92,0.85),rgba(0,31,92,0.9)),url('https://images.unsplash.com/photo-1621605815971-fbc98d665033') center/cover no-repeat;color:white;padding:60px 0;}
+    .trade-header h1{font-size:calc(1.8rem + 1.8vw);font-weight:700;}
+    .info-card{background:#ffffff;border-radius:14px;padding:30px;box-shadow:0 10px 30px rgba(0,31,92,0.04);border:1px solid rgba(0,31,92,0.02);}
+    .section-title-custom{color:var(--primary-blue);font-weight:700;margin-bottom:20px;font-size:20px;display:flex;align-items:center;gap:10px;}
+    .syllabus-list{list-style:none;padding:0;margin:0;}
+    .syllabus-list li{padding:12px 0;border-bottom:1px solid #e2e8f0;font-size:14px;display:flex;align-items:flex-start;gap:10px;color:#475569;}
+    .syllabus-list li:last-child{border-bottom:none;}
+    .syllabus-list i{color:var(--accent-yellow-hover);margin-top:3px;}
+    .highlight-badge{background-color:rgba(0,31,92,0.05);border-left:4px solid var(--primary-blue);padding:15px;border-radius:4px 8px 8px 4px;margin-bottom:15px;}
+    .highlight-badge.alt{border-left-color:var(--accent-yellow);}
+    .course-image-wrapper img{width:100%;border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,0.08);object-fit:cover;height:380px;}
+    footer{background:var(--primary-blue);color:rgba(255,255,255,0.8);padding:50px 0 25px 0;margin-top:60px;}
+    footer h4{color:#fff;font-weight:700;}
+    footer a.social-link{color:rgba(255,255,255,0.7);font-size:18px;width:42px;height:42px;line-height:42px;display:inline-block;background:rgba(255,255,255,0.05);border-radius:50%;margin:0 6px;text-align:center;transition:var(--transition-smooth);}
+    footer a.social-link:hover{color:#000;background-color:var(--accent-yellow);transform:translateY(-3px);}
+  </style>
+</head>
+<body>
+
+<div class="top-bar d-none d-sm-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <span class="me-4"><i class="bi bi-telephone-fill text-warning me-1"></i> +91 9876543210</span>
+      <span><i class="bi bi-envelope-fill text-warning me-1"></i> info@nstiwomen.com</span>
+    </div>
+    <div>
+      <a href="courses.html" class="fw-medium"><i class="bi bi-arrow-left me-1"></i> Back to Trades</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">NSTI-<span>Women</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="courses.html">Trades</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="trade-header text-center">
+  <div class="container">
+    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-3 fw-bold text-uppercase tracking-wider">CITS Program</span>
+    <h1 class="fw-bold text-white mb-2">Cosmetology & Health Wellness</h1>
+    <p class="lead mb-0 text-white-50">Advanced Instructor Training Scheme (Crafts Course Architecture)</p>
+  </div>
+</section>
+
+<section class="container py-5 my-2">
+  <div class="row g-4 align-items-center mb-5">
+    <div class="col-lg-6 course-image-wrapper">
+      <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200" alt="Cosmetology Practical Lab Training">
+    </div>
+    <div class="col-lg-6">
+      <div class="info-card">
+        <h4 class="section-title-custom"><i class="bi bi-bullseye text-primary"></i> Trade Profile Summary</h4>
+        <p class="text-muted mb-0" style="line-height:1.8;">The primary objective of the Craft Instructor Training Scheme (CITS) Cosmetology trade is to turn highly skilled vocational experts into certified technical educators. The curriculum covers not only advanced beauty therapies and anatomical wellness sciences but also extensively evaluates instructional technologies, lesson mapping templates, and pedagogy core systems.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="info-card mb-4">
+        <h4 class="section-title-custom"><i class="bi bi-question-circle-fill text-warning"></i> Why Choose Cosmetology CITS?</h4>
+        <ul class="syllabus-list">
+          <li><i class="bi bi-patch-check-fill"></i><div><strong>High Demand for Certified Educators:</strong> With the massive boom in the beauty, wellness, and grooming industries, there is a critical shortage of qualified instructors who know how to teach. This course provides the premium certification required to step directly into secure teaching roles.</div></li>
+          <li><i class="bi bi-patch-check-fill"></i><div><strong>Gateway to Government Careers:</strong> Passing the CITS program makes you legally eligible to apply for prestigious Government ITI Instructor / Training Officer (TO) positions across India, offering excellent salary structures and job stability.</div></li>
+          <li><i class="bi bi-patch-check-fill"></i><div><strong>Mastery of Pedagogy (POT):</strong> Unlike a basic beauty course, this program teaches you the Principles of Teaching (POT). You will master public speaking, student psychology, class orchestration, and instructional design—skills that elevate you into an authoritative leader.</div></li>
+          <li><i class="bi bi-patch-check-fill"></i><div><strong>Premium Technical Competence:</strong> Trainees dive deep into the advanced science behind dermis fields, cosmetic chemistry, corrective chemical hair processing, and salon safety laws using high-end, medical-grade equipment.</div></li>
+        </ul>
+      </div>
+
+      <div class="info-card mb-4">
+        <h4 class="section-title-custom"><i class="bi bi-shield-shaded text-success"></i> Practical Uses & Scope</h4>
+        <ul class="syllabus-list">
+          <li><i class="bi bi-gear-complex-fill"></i><div><strong>Teaching & Training Operations:</strong> It is explicitly used to design, map, and deliver high-impact lectures, interactive demonstration forms, and practical evaluations inside government or private technical institutions.</div></li>
+          <li><i class="bi bi-gear-complex-fill"></i><div><strong>Corporate Training Modules:</strong> Major global beauty brands, wellness franchises, and luxury cosmetics firms use CITS graduates as Technical Product Trainers to educate their commercial field staff on complex chemical safety profiles and application standards.</div></li>
+          <li><i class="bi bi-gear-complex-fill"></i><div><strong>Curriculum & Syllabus Architecture:</strong> Graduates possess the structural skillset to consult with state vocational boards or skill training directories to design modern, relevant trade syllabi and question blueprints.</div></li>
+          <li><i class="bi bi-gear-complex-fill"></i><div><strong>Elite Academy Entrepreneurship:</strong> It empowers you to transition from a localized salon operator into an institutional founder, allowing you to establish your own accredited training hub to issue legally recognized certificates to students.</div></li>
+        </ul>
+      </div>
+
+      <div class="info-card mb-4">
+        <h4 class="section-title-custom"><i class="bi bi-journal-text text-primary"></i> Core Technical Modules</h4>
+        <div class="row g-4 mt-1">
+          <div class="col-md-6">
+            <h6 class="fw-bold text-dark"><i class="bi bi-sliders me-1 text-warning"></i> Advanced Trade Practical</h6>
+            <ul class="syllabus-list">
+              <li><i class="bi bi-check-circle-fill"></i> Advanced hair mechanics, corrective chemical coloring, and styling profiles.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Scientific facial treatments, galvanic therapy, and high-frequency dermis care.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Studio cinematic bridal cosmetic application and portfolio styling layouts.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Salon safety laws, micro-sanitization protocols, and operational ethics.</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-bold text-dark"><i class="bi bi-person-video3 me-1 text-warning"></i> Training Methodology (POT)</h6>
+            <ul class="syllabus-list">
+              <li><i class="bi bi-check-circle-fill"></i> Principles of Teaching (POT) pedagogical rules formulation checks.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Generating professional Lesson Plans and Demonstration Forms.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Instructional technology usage, smart classroom management operations.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Student psychological metrics evaluations and score testing metrics.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h4 class="section-title-custom"><i class="bi bi-building-gear text-primary"></i> Specialized Trade Labs & Infrastructure</h4>
+        <p class="text-muted small">Trainees have direct structural access to professional, state-of-the-art trade rooms configuration spaces:</p>
+        <ul class="syllabus-list">
+          <li><i class="bi bi-arrow-right-short text-primary"></i> <strong>Aesthetic Derma Lab:</strong> Fully populated with ultrasonic facial machines, galvanic steamers, microcurrent extraction tools, and magnifying mirrors.</li>
+          <li><i class="bi bi-arrow-right-short text-primary"></i> <strong>Hair Design Studio:</strong> Integrated backwash shampoo beds, professional styling bays, hydraulic chairs, infra-red hoods, and electronic processing tools.</li>
+          <li><i class="bi bi-arrow-right-short text-primary"></i> <strong>Smart Pedagogy Classroom:</strong> Audio-visual tech suites designed specifically for conducting live lesson training demonstrations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="info-card mb-4">
+        <h5 class="fw-bold mb-4" style="color:var(--primary-blue);border-bottom:2px solid #e2e8f0;padding-bottom:10px;"><i class="bi bi-shield-check me-1"></i> Admission Criteria</h5>
+        <div class="highlight-badge">
+          <h6 class="fw-bold mb-1 text-dark" style="font-size:14px;">Academic Qualification</h6>
+          <p class="small text-muted mb-0">Passed standard 10th class examinations under recognized central or state boards sequence guidelines.</p>
+        </div>
+        <div class="highlight-badge alt">
+          <h6 class="fw-bold mb-1 text-dark" style="font-size:14px;">Technical Qualification</h6>
+          <p class="small text-muted mb-0">National Trade Certificate (NTC) / National Apprenticeship Certificate (NAC) in Cosmetology, or an accredited Diploma/Degree in Beauty Culture from a recognized technical board.</p>
+        </div>
+        <div class="highlight-badge">
+          <h6 class="fw-bold mb-1 text-dark" style="font-size:14px;">Course Duration</h6>
+          <p class="small text-muted mb-0"><i class="bi bi-clock me-1"></i> 1 Year Academic Session (Structured Term Cycles)</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h5 class="fw-bold mb-4" style="color:var(--primary-blue);border-bottom:2px solid #e2e8f0;padding-bottom:10px;"><i class="bi bi-graph-up-arrow me-1"></i> Career & Job Opportunities</h5>
+        <p class="text-muted small">Graduating certified craft instructors carry optimal deployment eligibility routes across multiple vectors:</p>
+        <div class="d-flex align-items-center mb-3">
+          <div class="p-2 bg-light text-primary rounded me-3"><i class="bi bi-person-workspace fs-5"></i></div>
+          <div><h6 class="mb-0 fw-bold small text-dark">Vocational Instructor</h6><p class="text-muted tiny mb-0" style="font-size:12px;">Appointed at Government ITIs or Private Skill Hubs.</p></div>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <div class="p-2 bg-light text-success rounded me-3"><i class="bi bi-building fs-5"></i></div>
+          <div><h6 class="mb-0 fw-bold small text-dark">Corporate Technical Trainer</h6><p class="text-muted tiny mb-0" style="font-size:12px;">Appointed at leading global beauty wellness networks.</p></div>
+        </div>
+        <div class="d-flex align-items-center">
+          <div class="p-2 bg-light text-warning rounded me-3"><i class="bi bi-gem fs-5"></i></div>
+          <div><h6 class="mb-0 fw-bold small text-dark">Wellness Entrepreneur</h6><p class="text-muted tiny mb-0" style="font-size:12px;">Establish custom certified grooming academies independently.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center text-md-start">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-6 text-center text-md-start">
+                <h4 class="mb-1">NSTI-Women</h4>
+                <p class="small text-white-50 mb-0">Under Ministry of Skill Development & Entrepreneurship (MSDE).</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <div class="mb-2">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <div class="row text-white-50 small align-items-center">
+            <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                <p class="mb-0">&copy; 2026 National Skill Training Institute for Women. All Rights Reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <p class="mb-0 tracking-wide text-white-50" style="font-size: 12px; letter-spacing: 0.5px;">
+                    Designed By: <span class="text-white fw-medium">Hemanth</span> &amp; <span class="text-white fw-medium">Manvitha</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Add active class to current page nav link
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === currentPage) {
+      link.classList.add('active');
+    }
+  });
+</script>
+
+</body>
+</html>

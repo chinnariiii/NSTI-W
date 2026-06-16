@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events, Celebrations & Notices | NSTI-Women College</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --primary-blue: #001f5c;
+  --accent-yellow: #ffb400;
+  --accent-yellow-hover: #e09e00;
+  --bg-light: #f5f7fb;
+  --text-muted: #64748b;
+  --card-shadow: 0 10px 30px rgba(0, 31, 92, 0.04);
+  --card-shadow-hover: 0 15px 35px rgba(0, 31, 92, 0.1);
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-light);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* TOP BAR */
+.top-bar {
+  background-color: var(--primary-blue);
+  color: #fff;
+  font-size: 13px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.top-bar a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+.top-bar a:hover {
+  color: var(--accent-yellow);
+}
+
+/* NAVBAR */
+.navbar {
+  background: #ffffff !important;
+  padding: 16px 0;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+}
+.navbar-brand {
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--primary-blue) !important;
+  letter-spacing: -0.5px;
+}
+.navbar-brand span {
+  color: var(--accent-yellow);
+}
+.nav-link {
+  color: #444 !important;
+  margin: 0 10px;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--accent-yellow);
+  transition: var(--transition-smooth);
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--primary-blue) !important;
+}
+
+/* HERO SECTION */
+.hero {
+  height: 45vh;
+  background: linear-gradient(rgba(0, 20, 70, 0.78), rgba(0, 20, 70, 0.88)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+.hero h1 {
+  font-size: calc(2rem + 1.8vw);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+.hero p {
+  font-size: calc(0.9rem + 0.2vw);
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 1px;
+}
+
+/* INTERACTIVE FILTER BAR */
+.search-control {
+  border-radius: 30px;
+  padding: 12px 24px;
+  border: 2px solid #e2e8f0;
+}
+.search-control:focus {
+  border-color: var(--primary-blue);
+  box-shadow: none;
+}
+
+/* NOTICE BOARD CUSTOM STYLES */
+.notice-board-container {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0, 31, 92, 0.02);
+}
+.notice-nav .nav-link {
+  color: var(--primary-blue);
+  font-weight: 600;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 20px;
+  transition: var(--transition-smooth);
+}
+.notice-nav .nav-link.active {
+  color: var(--primary-blue) !important;
+  border-bottom: 3px solid var(--accent-yellow);
+  background: transparent;
+}
+.notice-item {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 16px 0;
+  transition: var(--transition-smooth);
+}
+.notice-item:last-child {
+  border-bottom: none;
+}
+.notice-item:hover {
+  padding-left: 6px;
+}
+.notice-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-yellow-hover);
+  background-color: rgba(255, 180, 0, 0.1);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* SECTION TITLES */
+.section-heading-title {
+  color: var(--primary-blue);
+  font-weight: 700;
+  font-size: calc(1.4rem + 0.4vw);
+  letter-spacing: -0.3px;
+}
+
+/* CARDS STRUCTURAL LAYOUT */
+.event-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0, 31, 92, 0.02);
+  transition: var(--transition-smooth);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.event-card {
+  transform: translateY(-8px);
+  box-shadow: var(--card-shadow-hover);
+}
+.event-image-wrapper {
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+  background-color: #eaedf2;
+}
+.event-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+.event-card:hover img {
+  transform: scale(1.05);
+}
+.event-body {
+  padding: 26px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.event-body h5 {
+  color: var(--primary-blue);
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+.event-body p {
+  color: #55647a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.card-meta-strip {
+  font-size: 13px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+}
+.badge-custom {
+  background-color: rgba(0, 31, 92, 0.05);
+  color: var(--primary-blue);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 50px;
+  display: inline-block;
+  margin-bottom: 14px;
+  align-self: flex-start;
+  letter-spacing: 0.5px;
+  transition: var(--transition-smooth);
+}
+.event-card:hover .badge-custom {
+  background-color: var(--accent-yellow);
+  color: #000000;
+}
+
+/* FOOTER ARCHITECTURE */
+footer {
+  background: var(--primary-blue);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 60px 0 25px 0;
+  margin-top: 80px;
+}
+footer h4 {
+  color: #fff;
+  font-weight: 700;
+}
+footer a.social-link {
+  color: rgba(255,255,255,0.7);
+  font-size: 18px;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  display: inline-block;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  margin: 0 6px;
+  text-align: center;
+  transition: var(--transition-smooth);
+}
+footer a.social-link:hover {
+  color: #000;
+  background-color: var(--accent-yellow);
+  transform: translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar d-none d-sm-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <span class="me-4"><i class="bi bi-telephone-fill text-warning me-1"></i> +91 9876543210</span>
+      <span><i class="bi bi-envelope-fill text-warning me-1"></i> info@nstiwomen.com</span>
+    </div>
+    <div>
+      <a href="index.html" class="fw-medium"><i class="bi bi-house-door-fill me-1"></i> Return Home</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">NSTI-<span>Women</span></a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.html">Trades</a></li>
+        <li class="nav-item"><a class="nav-link active" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content px-3">
+    <h1>College Events & Updates</h1>
+    <p>Culture • Innovation • Announcements </p>
+    
+    <div class="row justify-content-center mt-4">
+      <div class="col-md-8 col-12">
+        <input type="text" id="eventCatalogSearch" class="form-control search-control shadow" placeholder="🔍 Search showcase events or seasonal festivals instantly...">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container mt-5 pt-4">
+  <div class="text-center mb-4">
+    <h3 class="fw-bold section-heading-title"><i class="bi bi-pin-angle-fill text-danger me-2"></i>Institutional Notice Board</h3>
+    <div class="mx-auto bg-warning" style="height: 3px; width: 50px; margin-top: 10px;"></div>
+  </div>
+
+  <div class="notice-board-container">
+    <nav class="nav nav-tabs notice-nav justify-content-center mb-4" id="noticeTab" role="tablist">
+      <button class="nav-link active" onclick="filterNoticeCategories('all', this)"><i class="bi bi-grid-fill me-1"></i> All Notices</button>
+      <button class="nav-link" onclick="filterNoticeCategories('general', this)"><i class="bi bi-info-circle me-1"></i> General</button>
+      <button class="nav-link" onclick="filterNoticeCategories('exam', this)"><i class="bi bi-calendar-event me-1"></i> Exams</button>
+      <button class="nav-link" onclick="filterNoticeCategories('extracurricular', this)"><i class="bi bi-trophy me-1"></i> Activities</button>
+    </nav>
+
+    <div class="notice-stream-wrapper">
+      <div class="notice-item d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 system-notice-node" data-category="general">
+        <div>
+          <h6 class="fw-bold mb-1" style="color: var(--primary-blue);">Commencement of New Batch CITS and CTS Academic Session</h6>
+          <p class="text-muted small mb-0">All newly admitted trainees are requested to complete physical registration tracking steps at respective administrative offices.</p>
+        </div>
+        <span class="notice-date text-nowrap">May 28, 2026</span>
+      </div>
+
+      <div class="notice-item d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 system-notice-node" data-category="general">
+        <div>
+          <h6 class="fw-bold mb-1" style="color: var(--primary-blue);">Biometric Attendance Mandatory Rule Update</h6>
+          <p class="text-muted small mb-0">As per DGT guidelines, a minimum of 80% attendance verified via the AEBAS biometric system is mandatory to sit for terminal examinations.</p>
+        </div>
+        <span class="notice-date text-nowrap">May 20, 2026</span>
+      </div>
+
+      <div class="notice-item d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 system-notice-node" data-category="exam">
+        <div>
+          <h6 class="fw-bold mb-1 text-danger"><i class="bi bi-exclamation-triangle me-1"></i> AITT Final Trade Practical & CBT Exam Schedule</h6>
+          <p class="text-muted small mb-0">The official dates for the All India Trade Test (AITT) for both CTS and CITS configurations have been uploaded. Hall tickets will be downloadable via NCVT MIS portal from June 15.</p>
+        </div>
+        <span class="notice-date text-nowrap bg-danger text-white">June 22, 2026</span>
+      </div>
+
+      <div class="notice-item d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 system-notice-node" data-category="exam">
+        <div>
+          <h6 class="fw-bold mb-1" style="color: var(--primary-blue);">Internal Assessment and Trade Practical Mock Evaluation</h6>
+          <p class="text-muted small mb-0">Mock trade practical exams and engineering drawing portfolio assignments check will start for all operational trade pipelines.</p>
+        </div>
+        <span class="notice-date text-nowrap">June 08, 2026</span>
+      </div>
+
+      <div class="notice-item d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 system-notice-node" data-category="extracurricular">
+        <div>
+          <h6 class="fw-bold mb-1" style="color: var(--primary-blue);">Annual Inter-Trade Sports Meet Registration Open</h6>
+          <p class="text-muted small mb-0">Registrations are now active for track events, volleyball matrices, and indoor chess competitions. Contact the sports instructor for profile inclusions.</p>
+        </div>
+        <span class="notice-date text-nowrap">June 02, 2026</span>
+      </div>
+
+      <div class="notice-item d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 system-notice-node" data-category="extracurricular">
+        <div>
+          <h6 class="fw-bold mb-1" style="color: var(--primary-blue);">Skill India Digital Ideation Hackathon Onboarding</h6>
+          <p class="text-muted small mb-0">Trainees belonging to IoT and Artificial Intelligence trades can form 4-member teams to register their system solutions before early closure windows.</p>
+        </div>
+        <span class="notice-date text-nowrap">May 25, 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container mt-5 pt-4">
+  <div class="text-center mb-5">
+    <h3 class="fw-bold section-heading-title">🎭 Cultural Showcase Events</h3>
+    <div class="mx-auto bg-warning" style="height: 3px; width: 50px; margin-top: 10px;"></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4 col-md-6 event-card-node" data-keyword="genesis annual day culture theatre">
+      <div class="event-card">
+        <div class="event-image-wrapper">
+          <img src="genisis.jpeg" alt="Annual Day - Genesis" onerror="this.src='https://images.unsplash.com/photo-1516450360452-9312f5e86fc7';">
+        </div>
+        <div class="event-body">
+          <span class="badge-custom">Genesis</span>
+          <h5>Genesis (Annual Day)</h5>
+          <p class="text-muted small mb-3">Honoring student milestones and technological trade projects with live artistic programs, instrumental acoustic medleys, and scripted theatrical narratives.</p>
+          <div class="card-meta-strip d-flex justify-content-between p-2 mt-auto text-secondary fw-medium">
+            <span><i class="bi bi-geo-alt me-1"></i> Open Auditorium</span>
+            <span><i class="bi bi-clock me-1"></i> July 10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 event-card-node" data-keyword="international womens day symposium leadership">
+      <div class="event-card">
+        <div class="event-image-wrapper">
+          <img src="https://static.toiimg.com/thumb/resizemode-4,width-1280,height-720,msid-129217603/129217603.jpg" alt="Women's Day">
+        </div>
+        <div class="event-body">
+          <span class="badge-custom">Women's Day</span>
+          <h5>International Women's Day</h5>
+          <p class="text-muted small mb-3">An empowering campus gathering highlighting women's tech innovations, leadership symposiums, and active creative participations from all student groups and instructors.</p>
+          <div class="card-meta-strip d-flex justify-content-between p-2 mt-auto text-secondary fw-medium">
+            <span><i class="bi bi-geo-alt me-1"></i> Seminar Hall</span>
+            <span><i class="bi bi-clock me-1"></i> March 08</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 mx-auto event-card-node" data-keyword="sports day athletics race tracking fit campus synergy">
+      <div class="event-card">
+        <div class="event-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211" alt="Annual Sports Meet" onerror="this.src='https://images.unsplash.com/photo-1502680390469-be75c86b636f';">
+        </div>
+        <div class="event-body">
+          <span class="badge-custom">Athletics</span>
+          <h5>Annual Sports Meet</h5>
+          <p class="text-muted small mb-3">An action-packed day featuring inter-trade track and field events, relay races, and outdoor sports matches promoting health, fitness, and team camaraderie.</p>
+          <div class="card-meta-strip d-flex justify-content-between p-2 mt-auto text-secondary fw-medium">
+            <span><i class="bi bi-geo-alt me-1"></i> Main Playground</span>
+            <span><i class="bi bi-clock me-1"></i> Nov 05</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container mt-5 pt-3 mb-5">
+  <div class="text-center mb-5">
+    <h3 class="fw-bold section-heading-title">🎉 Seasonal Festivals & Celebrations</h3>
+    <div class="mx-auto bg-warning" style="height: 3px; width: 50px; margin-top: 10px;"></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4 col-md-6 event-card-node" data-keyword="navaratri utsav folk arts bathukamma unity">
+      <div class="event-card">
+        <div class="event-image-wrapper">
+          <img src="https://s7ap1.scene7.com/is/image/incredibleindia/Navratri-1-fes-hero?qlt=82&ts=1726639128087" alt="Navaratri Festival">
+        </div>
+        <div class="event-body">
+          <span class="badge-custom">Navaratri</span>
+          <h5>Navaratri Utsav</h5>
+          <p class="text-muted small mb-3">A lively campus celebration of traditional folk arts, vibrant color attire themes, and community bathukamma arrangements bringing cross-regional unity across campus floors.</p>
+          <div class="card-meta-strip d-flex justify-content-between p-2 mt-auto text-secondary fw-medium">
+            <span><i class="bi bi-geo-alt me-1"></i> Front Quad</span>
+            <span><i class="bi bi-clock me-1"></i> Oct 02</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 event-card-node" data-keyword="diwali lights gathering rangoli deepam sweets">
+      <div class="event-card">
+        <div class="event-image-wrapper">
+          <img src="https://people.com/thmb/eGdSI1etRXh5lHugeJzBCsjF8uw=/4000x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(749x0:751x2)/diwali-102022-6-9f38d9cf21504b40a5e3657ed46f3c96.jpg" alt="Diwali Gathering">
+        </div>
+        <div class="event-body">
+          <span class="badge-custom">Diwali</span>
+          <h5>Diwali Lights Gathering</h5>
+          <p class="text-muted small mb-3">The seasonal celebration of lights observed institutional-wide with aesthetic geometric floral rangoli patterns, deepam illumination projects, and intra-hostel sweets gifting distribution.</p>
+          <div class="card-meta-strip d-flex justify-content-between p-2 mt-auto text-secondary fw-medium">
+            <span><i class="bi bi-geo-alt me-1"></i> Campus Grounds</span>
+            <span><i class="bi bi-clock me-1"></i> Nov 12</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 event-card-node" data-keyword="colours of life holi dry powder song camaraderie">
+      <div class="event-card">
+        <div class="event-image-wrapper">
+          <img src="https://www.fabhotels.com/blog/wp-content/uploads/2019/01/Holi600x400.jpg" alt="Holi Celebration">
+        </div>
+        <div class="event-body">
+          <span class="badge-custom">Holi</span>
+          <h5>Colours of Life (Holi)</h5>
+          <p class="text-muted small mb-3">Observing spring renewal cycles through high-spirited organic dry color powder exchanges, cultural song routines, and lighthearted community camaraderie among resident scholars.</p>
+          <div class="card-meta-strip d-flex justify-content-between p-2 mt-auto text-secondary fw-medium">
+            <span><i class="bi bi-geo-alt me-1"></i> Hostel Lawn</span>
+            <span><i class="bi bi-clock me-1"></i> March 18</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center text-md-start">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-6 text-center text-md-start">
+                <h4 class="mb-1">NSTI-Women</h4>
+                <p class="small text-white-50 mb-0">Under Ministry of Skill Development & Entrepreneurship (MSDE).</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <div class="mb-2">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <div class="row text-white-50 small align-items-center">
+            <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                <p class="mb-0">&copy; 2026 National Skill Training Institute for Women. All Rights Reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <p class="mb-0 tracking-wide text-white-50" style="font-size: 12px; letter-spacing: 0.5px;">
+                    Designed By: <span class="text-white fw-medium">Hemanth</span> &amp; <span class="text-white fw-medium">Manvitha</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// 1. Reactive Notice Category Tab Filter Logic Engine
+function filterNoticeCategories(selectedTargetType, btnRef) {
+    document.querySelectorAll('.notice-nav .nav-link').forEach(link => link.classList.remove('active'));
+    btnRef.classList.add('active');
+
+    document.querySelectorAll('.system-notice-node').forEach(noticeRow => {
+        const attributeTag = noticeRow.getAttribute('data-category') || '';
+        if (selectedTargetType === 'all' || attributeTag === selectedTargetType) {
+            noticeRow.classList.remove('d-none');
+        } else {
+            noticeRow.classList.add('d-none');
+        }
+    });
+}
+
+// 2. Real-time Cards Search Stream Filter Engine
+document.getElementById('eventCatalogSearch').addEventListener('keyup', function() {
+    const rawSearchKeyword = this.value.toLowerCase().trim();
+    document.querySelectorAll('.event-card-node').forEach(cardWrapperElement => {
+        const searchableTextString = cardWrapperElement.getAttribute('data-keyword') || '';
+        if (searchableTextString.includes(rawSearchKeyword)) {
+            cardWrapperElement.classList.remove('d-none');
+        } else {
+            cardWrapperElement.classList.add('d-none');
+        }
+    });
+});
+</script>
+</body>
+</html>
